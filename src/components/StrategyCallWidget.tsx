@@ -2,6 +2,13 @@ import {Calendar, CheckCircle2, ExternalLink, Mail} from 'lucide-react';
 import {FormEvent, useState} from 'react';
 import {siteConfig} from '../config/siteConfig';
 import {trackEvent} from '../utils/analytics';
+import {
+  ActionCtaLink,
+  MotionArrow,
+  PrimaryCtaButton,
+  PrimaryCtaLink,
+  SecondaryCtaLink,
+} from './motion';
 import {SocialIcon} from './SocialIcons';
 
 interface StrategyCallWidgetProps {
@@ -74,7 +81,7 @@ export function StrategyCallWidget({compact = false}: StrategyCallWidgetProps) {
               Book Your Strategy Call
             </h3>
           </div>
-          <a
+          <PrimaryCtaLink
             href={siteConfig.contact.calendlyUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -84,11 +91,13 @@ export function StrategyCallWidget({compact = false}: StrategyCallWidgetProps) {
                 label: 'Open Calendly External',
               })
             }
-            className="inline-flex items-center gap-2 rounded bg-[#C89B3C] px-4 py-2 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-[#DFB963]"
+            className="inline-flex items-center gap-2 rounded bg-[#C89B3C] px-4 py-2 text-xs font-semibold text-[#0F172A] transition-colors duration-200 hover:bg-[#DFB963]"
           >
             <span>Open Scheduler</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+            <MotionArrow>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </MotionArrow>
+          </PrimaryCtaLink>
         </div>
         <div className="overflow-hidden rounded border border-white/10 bg-[#0F172A]">
           <iframe
@@ -133,31 +142,33 @@ export function StrategyCallWidget({compact = false}: StrategyCallWidgetProps) {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a
+                <PrimaryCtaLink
                   href={siteConfig.contact.selarStrategyCallUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded bg-[#C89B3C] px-5 py-2.5 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-[#DFB963]"
+                  className="inline-flex items-center gap-2 rounded bg-[#C89B3C] px-5 py-2.5 text-xs font-semibold text-[#0F172A] transition-colors duration-200 hover:bg-[#DFB963]"
                 >
                   <span>{siteConfig.contact.selarStrategyCallLabel}</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-                <a
+                  <MotionArrow>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </MotionArrow>
+                </PrimaryCtaLink>
+                <SecondaryCtaLink
                   href={buildWhatsappHref()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#C89B3C] hover:text-[#C89B3C]"
+                  className="inline-flex items-center gap-2 rounded border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors duration-200 hover:border-[#C89B3C] hover:text-[#C89B3C]"
                 >
                   <SocialIcon name="whatsapp" className="h-3.5 w-3.5 text-[#C89B3C]" />
                   <span>Send via WhatsApp</span>
-                </a>
-                <a
+                </SecondaryCtaLink>
+                <SecondaryCtaLink
                   href={buildMailtoHref()}
-                  className="inline-flex items-center gap-2 rounded border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#C89B3C] hover:text-[#C89B3C]"
+                  className="inline-flex items-center gap-2 rounded border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors duration-200 hover:border-[#C89B3C] hover:text-[#C89B3C]"
                 >
                   <Mail className="h-3.5 w-3.5 text-[#C89B3C]" />
                   <span>Send via Email</span>
-                </a>
+                </SecondaryCtaLink>
                 <button
                   type="button"
                   onClick={() => {
@@ -330,14 +341,15 @@ export function StrategyCallWidget({compact = false}: StrategyCallWidgetProps) {
 
           <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
-              <button
+              <PrimaryCtaButton
                 type="submit"
-                className="inline-flex cursor-pointer items-center justify-center rounded bg-[#C89B3C] px-6 py-3 text-sm font-semibold text-[#0F172A] transition-colors duration-150 hover:bg-[#DFB963] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8FAFC]"
+                pulseOnView
+                className="inline-flex cursor-pointer items-center justify-center rounded bg-[#C89B3C] px-6 py-3 text-sm font-semibold text-[#0F172A] transition-colors duration-200 hover:bg-[#DFB963] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8FAFC]"
               >
                 Book a Strategy Call
-              </button>
+              </PrimaryCtaButton>
 
-              <a
+              <SecondaryCtaLink
                 href={siteConfig.contact.selarStrategyCallUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -347,22 +359,24 @@ export function StrategyCallWidget({compact = false}: StrategyCallWidgetProps) {
                     label: 'Book on Selar',
                   })
                 }
-                className="inline-flex items-center gap-1.5 rounded border border-[#C89B3C]/60 px-4 py-3 text-xs font-semibold text-[#C89B3C] transition-colors hover:border-[#C89B3C] hover:bg-[#C89B3C]/10"
+                className="inline-flex items-center gap-1.5 rounded border border-[#C89B3C]/60 px-4 py-3 text-xs font-semibold text-[#C89B3C] transition-colors duration-200 hover:border-[#C89B3C] hover:bg-[#C89B3C]/10"
               >
                 <span>Book via Selar</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+                <MotionArrow>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </MotionArrow>
+              </SecondaryCtaLink>
             </div>
 
-            <a
+            <ActionCtaLink
               href={siteConfig.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 transition-colors hover:text-[#C89B3C]"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 transition-colors duration-200 hover:text-[#C89B3C]"
             >
               <SocialIcon name="whatsapp" className="h-3.5 w-3.5 text-[#C89B3C]" />
               <span>Chat on WhatsApp</span>
-            </a>
+            </ActionCtaLink>
           </div>
         </form>
       )}

@@ -1,6 +1,7 @@
 import {ExternalLink} from 'lucide-react';
 import {siteConfig} from '../config/siteConfig';
 import {trackEvent} from '../utils/analytics';
+import {Reveal, SocialIconMotion} from './motion';
 import {SocialIcon} from './SocialIcons';
 
 interface FooterProps {
@@ -17,7 +18,7 @@ export function Footer({onNavigate}: FooterProps) {
 
   return (
     <footer className="border-t border-white/10 bg-[#0B1120] text-[#F8FAFC]">
-      <div className="mx-auto max-w-6xl px-6 py-16">
+      <Reveal distance={14} duration={0.7} className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Identity */}
           <div className="lg:col-span-5">
@@ -50,7 +51,7 @@ export function Footer({onNavigate}: FooterProps) {
                 <button
                   type="button"
                   onClick={() => handleNav('/', 'Home')}
-                  className="cursor-pointer text-slate-300 transition-colors hover:text-[#C89B3C]"
+                  className="cursor-pointer text-slate-300 transition-colors duration-200 hover:text-[#C89B3C]"
                 >
                   Home
                 </button>
@@ -59,7 +60,7 @@ export function Footer({onNavigate}: FooterProps) {
                 <button
                   type="button"
                   onClick={() => handleNav('/about', 'About')}
-                  className="cursor-pointer text-slate-300 transition-colors hover:text-[#C89B3C]"
+                  className="cursor-pointer text-slate-300 transition-colors duration-200 hover:text-[#C89B3C]"
                 >
                   About
                 </button>
@@ -68,7 +69,7 @@ export function Footer({onNavigate}: FooterProps) {
                 <button
                   type="button"
                   onClick={() => handleNav('/what-i-do', 'What I Do')}
-                  className="cursor-pointer text-slate-300 transition-colors hover:text-[#C89B3C]"
+                  className="cursor-pointer text-slate-300 transition-colors duration-200 hover:text-[#C89B3C]"
                 >
                   What I Do
                 </button>
@@ -77,7 +78,7 @@ export function Footer({onNavigate}: FooterProps) {
                 <button
                   type="button"
                   onClick={() => handleNav('/work', 'Portfolio')}
-                  className="cursor-pointer text-slate-300 transition-colors hover:text-[#C89B3C]"
+                  className="cursor-pointer text-slate-300 transition-colors duration-200 hover:text-[#C89B3C]"
                 >
                   Portfolio
                 </button>
@@ -90,7 +91,7 @@ export function Footer({onNavigate}: FooterProps) {
                   onClick={() =>
                     trackEvent('cta_click', {location: 'footer', label: 'Portfolio PDF'})
                   }
-                  className="inline-flex items-center gap-1.5 text-slate-300 transition-colors hover:text-[#C89B3C]"
+                  className="inline-flex items-center gap-1.5 text-slate-300 transition-colors duration-200 hover:text-[#C89B3C]"
                 >
                   <span>Portfolio Deck (PDF)</span>
                   <ExternalLink className="h-3 w-3" />
@@ -100,7 +101,7 @@ export function Footer({onNavigate}: FooterProps) {
                 <button
                   type="button"
                   onClick={() => handleNav('/resources', 'Resources')}
-                  className="cursor-pointer text-slate-300 transition-colors hover:text-[#C89B3C]"
+                  className="cursor-pointer text-slate-300 transition-colors duration-200 hover:text-[#C89B3C]"
                 >
                   Resources
                 </button>
@@ -109,7 +110,7 @@ export function Footer({onNavigate}: FooterProps) {
                 <button
                   type="button"
                   onClick={() => handleNav('/book', 'Strategy Call')}
-                  className="cursor-pointer font-medium text-[#C89B3C] transition-colors hover:text-[#DFB963]"
+                  className="cursor-pointer font-medium text-[#C89B3C] transition-colors duration-200 hover:text-[#DFB963]"
                 >
                   Strategy Call
                 </button>
@@ -127,9 +128,10 @@ export function Footer({onNavigate}: FooterProps) {
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              {siteConfig.socialLinks.map((social) => (
-                <a
+              {siteConfig.socialLinks.map((social, idx) => (
+                <SocialIconMotion
                   key={social.id}
+                  index={idx}
                   href={social.url}
                   target={social.external ? '_blank' : undefined}
                   rel={social.external ? 'noopener noreferrer' : undefined}
@@ -141,10 +143,10 @@ export function Footer({onNavigate}: FooterProps) {
                       label: social.label,
                     })
                   }
-                  className="group inline-flex h-12 w-12 items-center justify-center rounded-md border border-[#C89B3C]/35 bg-[#0F172A] text-[#C89B3C] transition-colors duration-150 hover:border-[#C89B3C] hover:bg-[#C89B3C] hover:text-[#0F172A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
+                  className="group inline-flex h-12 w-12 items-center justify-center rounded-md border border-[#C89B3C]/35 bg-[#0F172A] text-[#C89B3C] transition-colors duration-200 hover:border-[#C89B3C] hover:bg-[#C89B3C] hover:text-[#0F172A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
                 >
                   <SocialIcon name={social.id} className="h-5 w-5" />
-                </a>
+                </SocialIconMotion>
               ))}
             </div>
 
@@ -163,20 +165,20 @@ export function Footer({onNavigate}: FooterProps) {
             <button
               type="button"
               onClick={() => handleNav('/privacy', 'Privacy Policy')}
-              className="cursor-pointer text-slate-400 transition-colors hover:text-[#F8FAFC]"
+              className="cursor-pointer text-slate-400 transition-colors duration-200 hover:text-[#F8FAFC]"
             >
               Privacy Policy
             </button>
             <button
               type="button"
               onClick={() => handleNav('/book', 'Contact')}
-              className="cursor-pointer text-slate-400 transition-colors hover:text-[#F8FAFC]"
+              className="cursor-pointer text-slate-400 transition-colors duration-200 hover:text-[#F8FAFC]"
             >
               Contact
             </button>
           </div>
         </div>
-      </div>
+      </Reveal>
     </footer>
   );
 }

@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {PortfolioProject} from '../config/siteConfig';
+import {ImageReveal} from './motion';
 
 interface PortfolioSpecimenVisualProps {
   project: PortfolioProject;
@@ -25,7 +26,7 @@ export function PortfolioSpecimenVisual({
           />
 
           {/* Framed Publication Cover with Spine & Page Thickness */}
-          <div className="relative flex h-full overflow-hidden rounded-r-sm rounded-l-[2px] border border-[#C89B3C]/30 bg-white shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]">
+          <ImageReveal className="relative flex h-full overflow-hidden rounded-r-sm rounded-l-[2px] border border-[#C89B3C]/30 bg-white shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]">
             {/* Left binding crease */}
             <div
               aria-hidden="true"
@@ -43,7 +44,7 @@ export function PortfolioSpecimenVisual({
               aria-hidden="true"
               className="w-1.5 shrink-0 bg-gradient-to-r from-slate-300 via-slate-100 to-slate-300"
             />
-          </div>
+          </ImageReveal>
         </div>
       </div>
     );
@@ -52,13 +53,15 @@ export function PortfolioSpecimenVisual({
   if (project.imageUrl && !imgError) {
     return (
       <div className={`relative w-full overflow-hidden bg-[#0F172A] ${aspectClass}`}>
-        <img
-          src={project.imageUrl}
-          alt={project.title}
-          referrerPolicy="no-referrer"
-          onError={() => setImgError(true)}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-        />
+        <ImageReveal className="h-full w-full">
+          <img
+            src={project.imageUrl}
+            alt={project.title}
+            referrerPolicy="no-referrer"
+            onError={() => setImgError(true)}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </ImageReveal>
       </div>
     );
   }

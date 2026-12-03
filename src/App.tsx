@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {Footer} from './components/Footer';
+import {MotionProvider, ScrollProgressBar} from './components/motion';
 import {Navbar} from './components/Navbar';
 import {PrivacyNotice} from './components/PrivacyNotice';
 import {AboutPage} from './pages/AboutPage';
@@ -36,7 +37,10 @@ export default function App() {
       setCurrentPath(normalized);
       trackEvent('page_view', {path: normalized});
     }
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top: 0, behavior: prefersReduced ? 'auto' : 'smooth'});
   };
 
   const renderPage = () => {
@@ -73,23 +77,27 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0F172A] text-[#F8FAFC]">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-[#C89B3C] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#0F172A]"
-      >
-        Skip to main content
-      </a>
+    <MotionProvider>
+      <div className="flex min-h-screen flex-col bg-[#0F172A] text-[#F8FAFC]">
+        <ScrollProgressBar />
 
-      <Navbar currentPath={currentPath} onNavigate={navigate} />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-[#C89B3C] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#0F172A]"
+        >
+          Skip to main content
+        </a>
 
-      <main id="main-content" className="flex-1">
-        {renderPage()}
-      </main>
+        <Navbar currentPath={currentPath} onNavigate={navigate} />
 
-      <Footer onNavigate={navigate} />
+        <main id="main-content" className="flex-1">
+          {renderPage()}
+        </main>
 
-      <PrivacyNotice onOpenPrivacy={() => navigate('/privacy')} />
-    </div>
+        <Footer onNavigate={navigate} />
+
+        <PrivacyNotice onOpenPrivacy={() => navigate('/privacy')} />
+      </div>
+    </MotionProvider>
   );
 }

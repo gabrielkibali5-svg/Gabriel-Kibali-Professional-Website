@@ -1,56 +1,81 @@
 import {useState} from 'react';
 import {siteConfig} from '../config/siteConfig';
+import {HeroPortraitMotion, ImageReveal, Reveal} from './motion';
 
 interface PortraitFrameProps {
   imageUrl?: string;
   variant?: 'hero' | 'about';
+  animateMode?: 'hero' | 'scroll';
 }
 
-export function PortraitFrame({imageUrl, variant = 'hero'}: PortraitFrameProps) {
+export function PortraitFrame({
+  imageUrl,
+  variant = 'hero',
+  animateMode = 'scroll',
+}: PortraitFrameProps) {
   const [imgError, setImgError] = useState(false);
   const hasRealPhoto = Boolean(imageUrl && imageUrl.trim().length > 0 && !imgError);
 
   if (hasRealPhoto) {
+    const imageEl = (
+      <img
+        src={imageUrl}
+        alt="Gabriel Kibali — Strategic Communication Professional"
+        referrerPolicy="no-referrer"
+        onError={() => setImgError(true)}
+        className="h-full w-full object-cover object-[50%_15%]"
+      />
+    );
+
     return (
-      <div
+      <HeroPortraitMotion
+        mode={animateMode}
+        withAmbientGlow={animateMode === 'hero' && variant === 'hero'}
         className={`relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-lg border bg-[#0F172A] ${
           variant === 'about' ? 'border-slate-200 shadow-sm' : 'border-[#C89B3C]/30'
         }`}
       >
         <div className="relative flex-1 overflow-hidden bg-[#0F172A]">
-          <img
-            src={imageUrl}
-            alt="Gabriel Kibali — Strategic Communication Professional"
-            referrerPolicy="no-referrer"
-            onError={() => setImgError(true)}
-            className="h-full w-full object-cover object-[50%_15%]"
-          />
+          {animateMode === 'scroll' ? (
+            <ImageReveal className="h-full w-full">{imageEl}</ImageReveal>
+          ) : (
+            imageEl
+          )}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/60 to-transparent" />
         </div>
 
         <div className="border-t border-white/10 bg-[#0B1120] px-6 py-4 text-[#F8FAFC]">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <p className="text-sm font-bold tracking-tight text-[#F8FAFC]">
-                {siteConfig.brand.name}
-              </p>
-              <p className="mt-0.5 text-xs text-slate-300">
-                {siteConfig.brand.title} · {siteConfig.brand.business}
-              </p>
+          <Reveal
+            immediate={animateMode === 'hero'}
+            delay={animateMode === 'hero' ? 0.85 : 0.25}
+            duration={0.6}
+            distance={8}
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <p className="text-sm font-bold tracking-tight text-[#F8FAFC]">
+                  {siteConfig.brand.name}
+                </p>
+                <p className="mt-0.5 text-xs text-slate-300">
+                  {siteConfig.brand.title} · {siteConfig.brand.business}
+                </p>
+              </div>
+              <span className="shrink-0 text-xs font-medium text-[#C89B3C]">
+                Authority Growth Partner
+              </span>
             </div>
-            <span className="shrink-0 text-xs font-medium text-[#C89B3C]">
-              Authority Growth Partner
-            </span>
-          </div>
+          </Reveal>
         </div>
-      </div>
+      </HeroPortraitMotion>
     );
   }
 
   const isLight = variant === 'about';
 
   return (
-    <div
+    <HeroPortraitMotion
+      mode={animateMode}
+      withAmbientGlow={animateMode === 'hero' && variant === 'hero'}
       className={`relative flex h-full min-h-[380px] flex-col justify-between overflow-hidden rounded-lg border p-8 sm:p-10 ${
         isLight
           ? 'border-slate-200 bg-[#0F172A] text-[#F8FAFC]'
@@ -95,6 +120,6 @@ export function PortraitFrame({imageUrl, variant = 'hero'}: PortraitFrameProps) 
           </div>
         </div>
       </div>
-    </div>
+    </HeroPortraitMotion>
   );
 }
