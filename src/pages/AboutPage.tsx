@@ -29,7 +29,7 @@ export function AboutPage({onNavigate}: AboutPageProps) {
               </h1>
               <p className="mt-6 text-base leading-relaxed text-slate-200 sm:text-lg">
                 I am Gabriel Kibali, a strategic communication professional specialising in content
-                and brand development, powered by Dominates Global.
+                and brand development.
               </p>
               <p className="mt-4 text-base leading-relaxed text-slate-300">
                 My work sits at the intersection of journalism, strategic thinking, writing, visual

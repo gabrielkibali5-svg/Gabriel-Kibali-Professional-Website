@@ -1,4 +1,4 @@
-import {ArrowUpRight, ExternalLink} from 'lucide-react';
+import {ExternalLink} from 'lucide-react';
 import {siteConfig} from '../config/siteConfig';
 import {trackEvent} from '../utils/analytics';
 import {SocialIcon} from './SocialIcons';
@@ -28,41 +28,22 @@ export function Footer({onNavigate}: FooterProps) {
               {siteConfig.brand.title}
             </p>
             <p className="text-sm text-slate-300">
-              Content and Brand Development · Powered by {siteConfig.brand.business}
+              Content and Brand Development
             </p>
 
             <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-300">
               Turning expertise into communication that builds authority and wins qualified clients.
             </p>
 
-            {/* Quick Direct Contact & Social Icon Bar */}
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              {siteConfig.socialLinks.map((social) => (
-                <a
-                  key={social.id}
-                  href={social.url}
-                  target={social.external ? '_blank' : undefined}
-                  rel={social.external ? 'noopener noreferrer' : undefined}
-                  aria-label={`${social.label}: ${social.handle}`}
-                  title={`${social.label} — ${social.handle}`}
-                  onClick={() =>
-                    trackEvent('cta_click', {
-                      location: 'footer-icon-bar',
-                      label: social.label,
-                    })
-                  }
-                  className="inline-flex h-10 w-10 items-center justify-center rounded border border-white/15 bg-[#0F172A] text-slate-300 transition-colors duration-150 hover:border-[#C89B3C] hover:text-[#C89B3C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
-                >
-                  <SocialIcon name={social.id} className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
+            <p className="mt-5 text-xs font-semibold tracking-wide text-[#C89B3C]">
+              {siteConfig.brand.slogan}
+            </p>
           </div>
 
-          {/* Navigation Column */}
+          {/* Quick Links Column */}
           <div className="lg:col-span-3">
             <h2 className="text-xs font-semibold tracking-wide text-slate-400">
-              Navigation
+              Quick Links
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
@@ -136,39 +117,39 @@ export function Footer({onNavigate}: FooterProps) {
             </ul>
           </div>
 
-          {/* Social Platforms Column with Icons */}
+          {/* Unified Social Platforms Icon Section */}
           <div className="lg:col-span-4">
             <h2 className="text-xs font-semibold tracking-wide text-slate-400">
               Connect Across Platforms
             </h2>
-            <div className="mt-4 grid grid-cols-1 gap-y-2 sm:grid-cols-2 sm:gap-x-6">
+            <p className="mt-3 text-sm text-slate-300">
+              Reach out directly or follow ongoing work across platforms.
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               {siteConfig.socialLinks.map((social) => (
                 <a
                   key={social.id}
                   href={social.url}
                   target={social.external ? '_blank' : undefined}
                   rel={social.external ? 'noopener noreferrer' : undefined}
+                  aria-label={`${social.label}: ${social.handle}`}
+                  title={`${social.label} — ${social.handle}`}
                   onClick={() =>
                     trackEvent('cta_click', {
-                      location: 'footer',
-                      label: `Social: ${social.label}`,
+                      location: 'footer-social-icons',
+                      label: social.label,
                     })
                   }
-                  className="group inline-flex items-center justify-between border-b border-white/10 py-2 text-sm text-slate-300 transition-colors hover:border-[#C89B3C]/60 hover:text-[#F8FAFC]"
+                  className="group inline-flex h-12 w-12 items-center justify-center rounded-md border border-[#C89B3C]/35 bg-[#0F172A] text-[#C89B3C] transition-colors duration-150 hover:border-[#C89B3C] hover:bg-[#C89B3C] hover:text-[#0F172A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
                 >
-                  <span className="inline-flex items-center gap-2.5">
-                    <SocialIcon
-                      name={social.id}
-                      className="h-4 w-4 text-[#C89B3C] transition-colors group-hover:text-[#DFB963]"
-                    />
-                    <span>{social.label}</span>
-                  </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C89B3C]" />
+                  <SocialIcon name={social.id} className="h-5 w-5" />
                 </a>
               ))}
             </div>
+
             <p className="mt-5 text-xs text-slate-400">
-              {siteConfig.brand.slogan}
+              {siteConfig.contact.email} · {siteConfig.contact.whatsappNumber}
             </p>
           </div>
         </div>

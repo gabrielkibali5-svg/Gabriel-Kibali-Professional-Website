@@ -110,7 +110,7 @@ export function HomePage({onNavigate}: HomePageProps) {
             <div>
               <p className="text-xs font-semibold text-[#C89B3C]">Practice</p>
               <p className="mt-1 text-sm font-medium text-[#F8FAFC]">
-                Powered by Dominates Global
+                Dominates Global
               </p>
             </div>
           </div>

@@ -28,7 +28,7 @@ export function PrivacyPage({onNavigate}: PrivacyPageProps) {
           Privacy Policy
         </h1>
         <p className="mt-2 text-xs text-slate-500">
-          {siteConfig.brand.name} · Powered by {siteConfig.brand.business}
+          {siteConfig.brand.name} · {siteConfig.brand.business}
         </p>
 
         <div className="mt-8 space-y-6 text-sm leading-relaxed text-slate-700">

@@ -518,7 +518,7 @@ export const siteConfig = {
         'Individuals seeking practical, grounded principles for everyday conduct',
       ],
       keyThemes: [
-        'Honour as consistent conduct rather than public performance',
+        'Honor as consistent conduct rather than public performance',
         'The quiet architecture of lasting friendships and mutual respect',
         'Mentorship, stewardship and learning from those ahead of you',
         'How everyday integrity builds durable personal and professional trust',
@@ -708,7 +708,7 @@ export const siteConfig = {
       summary:
         'This pillar explores the principles that shape how we conduct ourselves, relate to people and build meaningful relationships.',
       topics: [
-        'Honour and integrity',
+        'Honor and integrity',
         'Discipline and personal development',
         'Relationships and friendships',
         'Mentorship',
